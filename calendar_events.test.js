@@ -1,11 +1,15 @@
-import { expect, describe, it } from "@jest/globals";
+import { expect, describe, it, jest, afterEach } from "@jest/globals";
 import {
   directAccessStrategy,
   alternativeTitleStrategy,
   mergeAdjacentEvent,
+  isPrivateEvent,
+  hasTitle,
+  isDisplayableEvent,
   isConstructionEvent,
   eventsOverlap,
   constructionClashes,
+  calendarEvents,
 } from "./calendar_events";
 
 describe("Direct Access Strategy", () => {
@@ -191,5 +195,97 @@ describe("Construction clashes", () => {
     expect(
       constructionClashes(openSession, [streetClosed, contingency]),
     ).toEqual([contingency]);
+  });
+});
+
+describe("Filtering events for display", () => {
+  const start = { dateTime: "2026-12-01T10:00:00Z" };
+  const end = { dateTime: "2026-12-01T12:00:00Z" };
+
+  // What the Calendar API returns for a private event when queried with an
+  // API key: a busy block with no summary.
+  const privateEvent = { id: "p1", visibility: "private", start, end };
+  const confidentialEvent = {
+    id: "c1",
+    visibility: "confidential",
+    start,
+    end,
+  };
+
+  describe("isPrivateEvent", () => {
+    it("flags private and confidential events", () => {
+      expect(isPrivateEvent(privateEvent)).toBe(true);
+      expect(isPrivateEvent(confidentialEvent)).toBe(true);
+    });
+
+    it("does not flag public, default or unset visibility", () => {
+      expect(isPrivateEvent({ visibility: "public" })).toBe(false);
+      expect(isPrivateEvent({ visibility: "default" })).toBe(false);
+      expect(isPrivateEvent({})).toBe(false);
+    });
+  });
+
+  describe("hasTitle", () => {
+    it("is true for an event with a summary", () => {
+      expect(hasTitle({ summary: "Open Session" })).toBe(true);
+    });
+
+    it("is false when the summary is missing, empty or whitespace", () => {
+      expect(hasTitle({})).toBe(false);
+      expect(hasTitle({ summary: "" })).toBe(false);
+      expect(hasTitle({ summary: "   " })).toBe(false);
+    });
+  });
+
+  describe("isDisplayableEvent", () => {
+    it("keeps titled, non-private events", () => {
+      expect(
+        isDisplayableEvent({ summary: "Open Session", visibility: "public" }),
+      ).toBe(true);
+      expect(isDisplayableEvent({ summary: "Open Session" })).toBe(true);
+    });
+
+    it("drops private events even if they have a title", () => {
+      expect(
+        isDisplayableEvent({ summary: "Staff Meeting", visibility: "private" }),
+      ).toBe(false);
+    });
+
+    it("drops untitled public events", () => {
+      expect(isDisplayableEvent({ visibility: "public", start, end })).toBe(
+        false,
+      );
+    });
+  });
+
+  describe("getCalendarEvents", () => {
+    const originalFetch = global.fetch;
+    afterEach(() => {
+      global.fetch = originalFetch;
+    });
+
+    it("drops private, confidential and untitled events instead of failing the whole fetch", async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            items: [
+              privateEvent,
+              confidentialEvent,
+              { id: "u1", visibility: "public", start, end },
+              {
+                summary: "Open Session",
+                start: { dateTime: "2026-12-01T13:00:00Z" },
+                end: { dateTime: "2026-12-01T15:00:00Z" },
+              },
+            ],
+          }),
+      });
+
+      const events = await calendarEvents.getCalendarEvents({}, [], {});
+
+      expect(events).toHaveLength(1);
+      expect(events[0].title).toBe("Open Session");
+    });
   });
 });
