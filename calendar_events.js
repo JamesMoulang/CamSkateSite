@@ -49,6 +49,17 @@ const mergeAdjacentEvent = (mergedEvents, event) => {
   return mergedEvents;
 };
 
+// Private (and "confidential", which Google treats as private) events come
+// back from the public API key as bare "busy" blocks. They aren't for the site.
+const isPrivateEvent = (event) =>
+  event.visibility === "private" || event.visibility === "confidential";
+
+// Google omits `summary` for untitled events. Without a title an event can't be
+// matched to SESSION_CONFIG or displayed, and the strategies would crash on it.
+const hasTitle = (event) => Boolean(event.summary?.trim());
+
+const isDisplayableEvent = (event) => !isPrivateEvent(event) && hasTitle(event);
+
 const isConstructionEvent = (event) => Boolean(event.construction);
 
 // True when two events share any time. Touching end/start (e.g. a closure
@@ -85,20 +96,22 @@ const calendarEvents = (function calendarEvents() {
       .then((data) => data.items || [])
       .then((events) => {
         const defaultConfig = sessionConfig["default"] || {};
-        return events.reduce((mergedEvents, event) => {
-          const eventFromConfig = applyStrategies(event, sessionConfig);
-          const normalisedEvent = {
-            ...defaultConfig,
-            ...(eventFromConfig || {}),
-            summary: eventFromConfig?.title || event.summary,
-            title: eventFromConfig?.title || event.summary,
-            visibility: event.visibility,
-            start: event.start,
-            end: event.end,
-          };
+        return events
+          .filter(isDisplayableEvent)
+          .reduce((mergedEvents, event) => {
+            const eventFromConfig = applyStrategies(event, sessionConfig);
+            const normalisedEvent = {
+              ...defaultConfig,
+              ...(eventFromConfig || {}),
+              summary: eventFromConfig?.title || event.summary,
+              title: eventFromConfig?.title || event.summary,
+              visibility: event.visibility,
+              start: event.start,
+              end: event.end,
+            };
 
-          return mergeAdjacentEvent(mergedEvents, normalisedEvent);
-        }, []);
+            return mergeAdjacentEvent(mergedEvents, normalisedEvent);
+          }, []);
       })
       .catch((error) => {
         console.error("Error fetching calendar events:", error);
@@ -116,6 +129,9 @@ if (typeof exports === "object") {
     directAccessStrategy,
     alternativeTitleStrategy,
     mergeAdjacentEvent,
+    isPrivateEvent,
+    hasTitle,
+    isDisplayableEvent,
     isConstructionEvent,
     eventsOverlap,
     constructionClashes,
