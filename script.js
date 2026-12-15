@@ -248,6 +248,19 @@ const SESSION_CONFIG = {
     ],
     tags: ["coached", "kids", "booking required"],
   },
+  "holiday skate camp": {
+    title: "Holiday skate camp",
+    links: [
+      {
+        href: "https://membership.cam-skate.co.uk/coaching/holiday_skate_camp",
+        text: "Book camp",
+      },
+    ],
+    color: "#FF9800",
+    disciplines: ["🛹 Skateboard"],
+    images: ["img/after_school.jpeg"],
+    tags: ["coached", "kids", "booking required"],
+  },
   "after work club": {
     title: "After work club",
     links: [
