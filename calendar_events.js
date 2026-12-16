@@ -60,6 +60,33 @@ const getEventTheme = (event, specials = []) => {
   return special ? special.theme : null;
 };
 
+const themeStylesheets = new Map();
+
+// Loads themes/<theme>.css for each theme used by `events`, once per page.
+// Resolves when they're ready, so callers can wait and avoid a flash of the
+// normal colours. A stylesheet that fails to load doesn't block the schedule.
+const loadThemeStyles = (events) => {
+  const themes = new Set(events.map((event) => event.theme).filter(Boolean));
+  return Promise.all(
+    [...themes].map((theme) => {
+      if (!themeStylesheets.has(theme)) {
+        themeStylesheets.set(
+          theme,
+          new Promise((resolve) => {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = `/themes/${theme}.css`;
+            link.onload = resolve;
+            link.onerror = resolve;
+            document.head.appendChild(link);
+          }),
+        );
+      }
+      return themeStylesheets.get(theme);
+    }),
+  );
+};
+
 const mergeAdjacentEvent = (mergedEvents, event) => {
   const previousEvent = mergedEvents.at(-1);
 

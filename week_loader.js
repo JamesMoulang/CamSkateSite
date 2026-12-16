@@ -71,6 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
 
+      await loadThemeStyles(events);
+
       // Group events by day. Construction events are kept apart from
       // sessions: they're shown as a notice at the top of the day rather than
       // as overlapping session blocks.

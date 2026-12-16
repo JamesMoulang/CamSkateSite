@@ -262,7 +262,7 @@ const SESSION_CONFIG = {
     tags: ["coached", "kids", "booking required"],
     // Dates ("MM-DD", inclusive) when this session gets a special look in the
     // schedule, every year. A range can run over New Year.
-    // `theme` picks the matching .session-theme-<theme> styles in style.css.
+    // `theme` picks the matching stylesheet, themes/<theme>.css.
     specials: [{ from: "12-01", to: "12-31", theme: "christmas" }],
   },
   "after work club": {

@@ -157,7 +157,8 @@ if (typeof document !== "undefined") {
             singleEvents: true,
             orderBy: "startTime",
           })
-          .then((events) => {
+          .then(async (events) => {
+            await loadThemeStyles(events);
             const byDay = {};
             for (const event of events) {
               const k = dateKey(eventStartDate(event));
