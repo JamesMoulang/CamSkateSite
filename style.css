@@ -326,6 +326,7 @@ nav a:hover {
   padding: 8px; /* Reduced padding */
   margin-bottom: 8px; /* Reduced margin */
   border-radius: 5px;
+  background: var(--session-color);
   color: white;
   text-align: center;
   /* Centre content vertically when a box is stretched taller than its

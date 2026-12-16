@@ -2,6 +2,7 @@ import { expect, describe, it, jest, afterEach } from "@jest/globals";
 import {
   directAccessStrategy,
   alternativeTitleStrategy,
+  getEventTheme,
   mergeAdjacentEvent,
   isPrivateEvent,
   hasTitle,
@@ -109,6 +110,71 @@ describe("Alternative Title Strategy", () => {
     const event = { summary: "Quads and Blades" };
     const result = alternativeTitleStrategy(event, {});
     expect(result).toBeNull();
+  });
+});
+
+describe("Event themes", () => {
+  const specials = [
+    { from: "12-21", to: "12-23", theme: "christmas" },
+    { from: "04-01", to: "04-05", theme: "easter" },
+  ];
+  const startingAt = (dateTime) => ({ start: { dateTime } });
+
+  it("includes the first and last day of the range", () => {
+    expect(getEventTheme(startingAt("2026-12-21T09:00:00Z"), specials)).toBe(
+      "christmas",
+    );
+    expect(getEventTheme(startingAt("2026-12-23T09:00:00Z"), specials)).toBe(
+      "christmas",
+    );
+  });
+
+  it("has no theme either side of the range", () => {
+    expect(
+      getEventTheme(startingAt("2026-12-20T09:00:00Z"), specials),
+    ).toBeNull();
+    expect(
+      getEventTheme(startingAt("2026-12-24T09:00:00Z"), specials),
+    ).toBeNull();
+  });
+
+  it("picks the theme of whichever range matches", () => {
+    expect(getEventTheme(startingAt("2027-04-02T09:00:00Z"), specials)).toBe(
+      "easter",
+    );
+  });
+
+  it("applies every year", () => {
+    expect(getEventTheme(startingAt("2027-12-22T09:00:00Z"), specials)).toBe(
+      "christmas",
+    );
+  });
+
+  it("supports a range that runs over New Year", () => {
+    const overNewYear = [{ from: "12-19", to: "01-03", theme: "christmas" }];
+    const themeOn = (date) =>
+      getEventTheme(startingAt(`${date}T09:00:00Z`), overNewYear);
+    expect(themeOn("2026-12-18")).toBeNull();
+    expect(themeOn("2026-12-19")).toBe("christmas");
+    expect(themeOn("2027-01-03")).toBe("christmas");
+    expect(themeOn("2027-01-04")).toBeNull();
+  });
+
+  it("uses the date in the UK, including during summer time", () => {
+    // 23:30 UTC on 31 March is 00:30 BST on 1 April
+    expect(getEventTheme(startingAt("2027-03-31T23:30:00Z"), specials)).toBe(
+      "easter",
+    );
+  });
+
+  it("handles all-day events", () => {
+    expect(getEventTheme({ start: { date: "2026-12-22" } }, specials)).toBe(
+      "christmas",
+    );
+  });
+
+  it("has no theme when the session has no specials", () => {
+    expect(getEventTheme(startingAt("2026-12-22T09:00:00Z"))).toBeNull();
   });
 });
 

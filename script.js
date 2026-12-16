@@ -248,6 +248,31 @@ const SESSION_CONFIG = {
     ],
     tags: ["coached", "kids", "booking required"],
   },
+  "holiday skate camp": {
+    title: "Holiday skate camp",
+    links: [
+      {
+        href: "https://membership.cam-skate.co.uk/coaching/holiday_skate_camp",
+        text: "Book camp",
+      },
+    ],
+    color: "#FF9800",
+    disciplines: ["🛹 Skateboard"],
+    images: ["img/after_school.jpeg"],
+    tags: ["coached", "kids", "booking required"],
+    // Dates ("MM-DD", inclusive) when this session gets a special look in the
+    // schedule, every year. A range can run over New Year.
+    // `theme` picks the matching stylesheet, themes/<theme>.css.
+    specials: [
+      // Easter moves between 22 March and 25 April, so this covers any year
+      { from: "03-01", to: "04-30", theme: "easter" },
+      // Summer half term, the week of the late May bank holiday
+      { from: "05-01", to: "06-30", theme: "summer" },
+      // October half term
+      { from: "10-01", to: "11-30", theme: "halloween" },
+      { from: "12-01", to: "01-15", theme: "christmas" },
+    ],
+  },
   "after work club": {
     title: "After work club",
     links: [

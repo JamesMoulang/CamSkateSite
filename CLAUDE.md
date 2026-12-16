@@ -64,6 +64,16 @@ When adding new session types to the Google Calendar, update these mappings:
 3. **Link mapping** in `carousel_loader.js` (`LINK_MAPPING` object) - defines "More info" links on carousel cards
 4. **Valid events** in `opening.js` (`valid_events` array and `title_map`) - controls which sessions appear in "open today" message
 
+### Seasonal Themes
+
+To give a session type a special look for a date range, add an entry to its `specials` array in `SESSION_CONFIG` (`script.js`):
+
+```js
+specials: [{ from: "12-01", to: "12-31", theme: "christmas" }],
+```
+
+Dates are inclusive UK dates in `MM-DD` format and apply every year; a range can run over New Year (e.g. `12-19` to `01-03`). `calendar_events.js` sets `theme` on matching events, and the weekly schedule and the month calendar's day panel add a `session-theme-<theme>` class to the session box. Each theme needs its own stylesheet at `themes/<theme>.css`, styling `.session-item.session-theme-<theme>`. `loadThemeStyles` fetches it only when a themed event is in the fetched schedule; without it the box keeps its normal colour.
+
 ### Navigation
 
 The navigation structure is hardcoded in header/footer HTML on each page. When adding new pages:

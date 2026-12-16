@@ -1,0 +1,57 @@
+/* Loaded by loadThemeStyles (calendar_events.js) only when a session with the
+   "summer" theme is on the schedule. */
+
+/* Summer: a beach scene with waves and sand along the bottom, the sun on top
+   and the session details on a white label */
+.session-item.session-theme-summer {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px; /* Room for the sun */
+  padding: 28px 20px 36px;
+  color: #263238;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='34'%3E%3Cpath d='M0 6q6-8 12 0t12 0v28H0z' fill='%230288a7'/%3E%3Cpath d='M0 6q6-8 12 0t12 0' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 22q6-5 12 0t12 0v12H0z' fill='%23f6d58e'/%3E%3Cpath d='M0 22q6-5 12 0t12 0' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cg fill='%23c99a4b'%3E%3Ccircle cx='5' cy='29' r='1'/%3E%3Ccircle cx='16' cy='30' r='1'/%3E%3C/g%3E%3C/svg%3E")
+      left bottom / 24px 34px repeat-x,
+    linear-gradient(#4dd0e1, #b2ebf2);
+}
+
+/* The sun */
+.session-item.session-theme-summer::before {
+  content: "";
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30.0,2.0 35.2,10.7 44.0,5.8 44.1,15.9 54.2,16.0 49.3,24.8 58.0,30.0 49.3,35.2 54.2,44.0 44.1,44.1 44.0,54.2 35.2,49.3 30.0,58.0 24.8,49.3 16.0,54.2 15.9,44.1 5.8,44.0 10.7,35.2 2.0,30.0 10.7,24.8 5.8,16.0 15.9,15.9 16.0,5.8 24.8,10.7z' fill='%23ff9800' stroke='%23e07b00' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='30' r='18' fill='%23ffd93b' stroke='%23e07b00' stroke-width='1.5'/%3E%3Cpath d='M13 25h34M16 25h12q0 9-6 9t-6-9zM32 25h12q0 9-6 9t-6-9z' fill='%23263238' stroke='%23263238' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M19 27l3 4M35 27l3 4' stroke='%2390a4ae' stroke-width='1.5'/%3E%3Cpath d='M23 38q7 6 14 0' fill='none' stroke='%238a4b00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The label, behind the text */
+.session-item.session-theme-summer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 16px 10px 26px;
+  border-radius: 5px;
+  background: #fffef8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.session-item.session-theme-summer .session-title {
+  font-weight: bold;
+}
+
+.session-item.session-theme-summer .book-coaching-links a {
+  color: #b23c00;
+}
+
+.session-item.session-theme-summer .session-tag {
+  background-color: #00687f;
+}
+
+.session-item.session-theme-summer .session-construction-note {
+  color: white;
+  background-color: #5d4037;
+}

@@ -1,0 +1,55 @@
+/* Loaded by loadThemeStyles (calendar_events.js) only when a session with the
+   "easter" theme is on the schedule. */
+
+/* Easter: a painted-egg pattern with a bunny peeking over the top and the
+   session details on a cream label */
+.session-item.session-theme-easter {
+  position: relative;
+  isolation: isolate;
+  margin-top: 36px; /* Room for the bunny */
+  padding: 26px 20px;
+  border-radius: 14px;
+  color: #4e342e;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='72'%3E%3Cpath fill='%23f8bbd9' d='M0 0h24v72H0z'/%3E%3Cpath fill='%23fff3a6' d='M0 24l6-6 6 6 6-6 6 6v24l-6-6-6 6-6-6-6 6z'/%3E%3Cpath fill='%23b2e4d0' d='M0 48l6-6 6 6 6-6 6 6v24H0z'/%3E%3Cpath d='M0 24l6-6 6 6 6-6 6 6M0 48l6-6 6 6 6-6 6 6M0 71h24' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cg fill='%239c7fd1'%3E%3Ccircle cx='6' cy='9' r='2.5'/%3E%3Ccircle cx='18' cy='9' r='2.5'/%3E%3Ccircle cx='6' cy='59' r='2.5'/%3E%3Ccircle cx='18' cy='59' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* The bunny, sitting behind the top edge of the label */
+.session-item.session-theme-easter::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 72px;
+  height: 46px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 46'%3E%3Cg fill='%23fff' stroke='%238d6e63' stroke-width='1.5'%3E%3Cpath d='M28 25C17 14 17 2 23 2s11 11 11 22zM44 25C55 14 55 2 49 2s-11 11-11 22z'/%3E%3Cpath d='M16 47c0-17 8-26 20-26s20 9 20 26z'/%3E%3C/g%3E%3Cpath d='M28 20C22 13 21 6 24 6s6 6 7 14zM44 20c6-7 7-14 4-14s-6 6-7 14z' fill='%23f8a5c2'/%3E%3Cg fill='%234e342e'%3E%3Ccircle cx='29' cy='33' r='2.2'/%3E%3Ccircle cx='43' cy='33' r='2.2'/%3E%3C/g%3E%3Cpath d='M33 36h6l-3 4z' fill='%23ec6a97'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The label, behind the text */
+.session-item.session-theme-easter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 16px 10px;
+  border-radius: 5px;
+  background: #fffdf5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.session-item.session-theme-easter .session-title {
+  font-weight: bold;
+}
+
+.session-item.session-theme-easter .book-coaching-links a {
+  color: #8e2460;
+}
+
+.session-item.session-theme-easter .session-tag {
+  background-color: #6a4c9c;
+}
+
+.session-item.session-theme-easter .session-construction-note {
+  color: white;
+  background-color: #5d4037;
+}
