@@ -132,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             time: formatEventTime(event.start.dateTime, event.end.dateTime),
             title: event.summary,
             color: event.color,
+            theme: event.theme,
             tags: event.tags || [],
             links: event.links || [],
           };
@@ -157,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("");
 
           scheduleHTML += `
-                        <div class="session-item" style="background: ${session.color};">
+                        <div class="session-item${session.theme ? ` session-theme-${session.theme}` : ""}" style="--session-color: ${session.color};">
                             <div class="session-time">${session.time}</div>
                             <div class="session-title">${session.title}</div>
                             ${clashes}

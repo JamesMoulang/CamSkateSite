@@ -325,7 +325,8 @@ if (typeof document !== "undefined") {
       const list = el("div", "month-calendar-detail-list");
       for (const event of events) {
         const item = el("div", "session-item");
-        item.style.background = event.color;
+        item.style.setProperty("--session-color", event.color);
+        if (event.theme) item.classList.add(`session-theme-${event.theme}`);
         item.appendChild(el("div", "session-time", formatTimeRange(event)));
         item.appendChild(el("div", "session-title", event.title));
 

@@ -260,6 +260,10 @@ const SESSION_CONFIG = {
     disciplines: ["🛹 Skateboard"],
     images: ["img/after_school.jpeg"],
     tags: ["coached", "kids", "booking required"],
+    // Dates ("MM-DD", inclusive) when this session gets a special look in the
+    // schedule, every year. A range can run over New Year.
+    // `theme` picks the matching .session-theme-<theme> styles in style.css.
+    specials: [{ from: "12-01", to: "12-31", theme: "christmas" }],
   },
   "after work club": {
     title: "After work club",

@@ -326,6 +326,7 @@ nav a:hover {
   padding: 8px; /* Reduced padding */
   margin-bottom: 8px; /* Reduced margin */
   border-radius: 5px;
+  background: var(--session-color);
   color: white;
   text-align: center;
   /* Centre content vertically when a box is stretched taller than its
@@ -343,6 +344,67 @@ nav a:hover {
 .session-title {
   font-size: 0.8rem; /* Reduced font size */
   font-weight: normal;
+}
+
+/* Themed sessions: a date range in a session's `specials` (SESSION_CONFIG in
+   script.js) adds .session-theme-<theme> to its box on those dates. */
+
+/* Christmas present: red paper, gold ribbon, a bow on top and the session
+   details on a gift tag */
+.session-item.session-theme-christmas {
+  position: relative;
+  isolation: isolate;
+  margin-top: 34px; /* Room for the bow */
+  padding: 26px 20px;
+  color: #3e2723;
+  background:
+    linear-gradient(90deg, #d9a520, #ffe082 50%, #d9a520) center / 18px 100%
+      no-repeat,
+    linear-gradient(#d9a520, #ffe082 50%, #d9a520) center / 100% 18px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.5px, transparent 2px) 0
+      0 / 14px 14px,
+    #c62828;
+}
+
+/* The bow */
+.session-item.session-theme-christmas::before {
+  content: "";
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  width: 72px;
+  height: 36px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 36'%3E%3Cg fill='%23f2c230' stroke='%23a87400' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M33 24 20 35l-2-6-7-1 20-9zM39 24l13 11 2-6 7-1-20-9z'/%3E%3Cpath d='M36 21C28 2 8-2 5 8s12 18 31 13zM36 21C44 2 64-2 67 8s-12 18-31 13z'/%3E%3Crect x='29' y='14' width='14' height='13' rx='4'/%3E%3C/g%3E%3Cpath d='M30 18C24 9 14 7 12 11s8 8 18 7zM42 18c6-9 16-11 18-7s-8 8-18 7z' fill='%23a87400'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The gift tag, behind the text */
+.session-item.session-theme-christmas::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 16px 10px;
+  border-radius: 5px;
+  background: #fffaf0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.session-item.session-theme-christmas .session-title {
+  font-weight: bold;
+}
+
+.session-item.session-theme-christmas .book-coaching-links a {
+  color: #b71c1c;
+}
+
+.session-item.session-theme-christmas .session-tag {
+  background-color: #1b5e20;
+}
+
+.session-item.session-theme-christmas .session-construction-note {
+  color: white;
+  background-color: #5d4037;
 }
 
 /* Construction days in the weekly schedule. Some sessions are already

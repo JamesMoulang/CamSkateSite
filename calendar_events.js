@@ -33,6 +33,33 @@ const applyStrategies = (event, sessionConfig) => {
 
 const getEventTime = (eventTime) => eventTime.dateTime || eventTime.date;
 
+// The park's local date for an event, as "YYYY-MM-DD". All-day events already
+// carry a bare date in that format.
+const getEventDateKey = (event) => {
+  if (!event.start.dateTime) return event.start.date;
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(event.start.dateTime));
+  const part = (type) => parts.find((p) => p.type === type).value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+};
+
+// True when a "MM-DD" day falls within a yearly range (both ends inclusive).
+// A range whose `from` is later than its `to` runs over New Year.
+const isInYearlyRange = (day, { from, to }) =>
+  from <= to ? from <= day && day <= to : day >= from || day <= to;
+
+// The theme for an event that starts within one of its session's `specials`
+// date ranges, in any year, or null on ordinary dates.
+const getEventTheme = (event, specials = []) => {
+  const day = getEventDateKey(event).slice(5); // "YYYY-MM-DD" to "MM-DD"
+  const special = specials.find((range) => isInYearlyRange(day, range));
+  return special ? special.theme : null;
+};
+
 const mergeAdjacentEvent = (mergedEvents, event) => {
   const previousEvent = mergedEvents.at(-1);
 
@@ -108,6 +135,7 @@ const calendarEvents = (function calendarEvents() {
               visibility: event.visibility,
               start: event.start,
               end: event.end,
+              theme: getEventTheme(event, eventFromConfig?.specials),
             };
 
             return mergeAdjacentEvent(mergedEvents, normalisedEvent);
@@ -128,6 +156,7 @@ if (typeof exports === "object") {
     applyStrategies,
     directAccessStrategy,
     alternativeTitleStrategy,
+    getEventTheme,
     mergeAdjacentEvent,
     isPrivateEvent,
     hasTitle,
