@@ -135,6 +135,9 @@ const calendarEvents = (function calendarEvents() {
     params,
     fallbackEvents = [],
     sessionConfig = SESSION_CONFIG,
+    allSessionSpecials = typeof ALL_SESSION_SPECIALS !== "undefined"
+      ? ALL_SESSION_SPECIALS
+      : [],
   ) {
     const defaultParams = { key: API_KEY, ...params };
     const queryParams = new URLSearchParams(defaultParams).toString();
@@ -162,7 +165,9 @@ const calendarEvents = (function calendarEvents() {
               visibility: event.visibility,
               start: event.start,
               end: event.end,
-              theme: getEventTheme(event, eventFromConfig?.specials),
+              theme:
+                getEventTheme(event, allSessionSpecials) ||
+                getEventTheme(event, eventFromConfig?.specials),
             };
 
             return mergeAdjacentEvent(mergedEvents, normalisedEvent);
