@@ -1,0 +1,65 @@
+/* Loaded by loadThemeStyles (calendar_events.js) only when a session with the
+   "christmas-day" theme is on the schedule. */
+
+/* Christmas Day: a Christmas jumper. Red knit with a band of cross-stitched
+   trees across the top, a ribbed hem along the bottom, a Santa hat on top and
+   the session details on a stitched-on patch */
+.session-item.session-theme-christmas-day {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px; /* Room for the hat */
+  padding: 30px 20px 28px;
+  color: #1b3a1d;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Crect width='24' height='16' fill='%231b5e20'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%23fff'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23fff'/%3E%3Crect x='10' y='4' width='2' height='2' fill='%23fff'/%3E%3Crect x='12' y='4' width='2' height='2' fill='%23fff'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='12' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='14' y='6' width='2' height='2' fill='%23fff'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='6' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='10' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='12' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='14' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='16' y='8' width='2' height='2' fill='%23fff'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23fff'/%3E%3Crect x='2' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='6' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='10' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='14' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='18' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='22' y='0' width='2' height='2' fill='%23e53935'/%3E%3Crect x='2' y='14' width='2' height='2' fill='%23e53935'/%3E%3Crect x='6' y='14' width='2' height='2' fill='%23e53935'/%3E%3Crect x='10' y='14' width='2' height='2' fill='%23e53935'/%3E%3Crect x='14' y='14' width='2' height='2' fill='%23e53935'/%3E%3Crect x='18' y='14' width='2' height='2' fill='%23e53935'/%3E%3Crect x='22' y='14' width='2' height='2' fill='%23e53935'/%3E%3C/svg%3E")
+      left top / 24px 16px repeat-x,
+    repeating-linear-gradient(90deg, #8e1414 0 3px, #b71c1c 3px 6px) left
+      bottom / 100% 12px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1 1l3 5 3-5' fill='none' stroke='%23a51b1b' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+      0 0 / 8px 8px,
+    #c62828;
+}
+
+/* The Santa hat */
+.session-item.session-theme-christmas-day::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 80px;
+  height: 54px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='52' viewBox='-4 -4 78 52'%3E%3Cpath d='M14 36C18 16 32 4 46 6c8 1 13 8 15 18l-6 2c-2-7-5-10-9-10-6 0-12 8-14 20z' fill='%23d32f2f' stroke='%238e1b1b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Crect x='9' y='31' width='44' height='12' rx='6' fill='%23fff' stroke='%23b0bec5' stroke-width='1.5'/%3E%3Ccircle cx='58' cy='29' r='7' fill='%23fff' stroke='%23b0bec5' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The patch, behind the text, with a stitched edge */
+.session-item.session-theme-christmas-day::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22px 10px 18px;
+  border-radius: 6px;
+  background: #fffaf0;
+  outline: 2px dashed #2e7d32;
+  outline-offset: -5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.session-item.session-theme-christmas-day .session-title {
+  font-weight: bold;
+  color: #b71c1c;
+}
+
+.session-item.session-theme-christmas-day .book-coaching-links a {
+  color: #b71c1c;
+}
+
+.session-item.session-theme-christmas-day .session-tag {
+  background-color: #2e7d32;
+}
+
+.session-item.session-theme-christmas-day .session-construction-note {
+  color: white;
+  background-color: #5d4037;
+}
