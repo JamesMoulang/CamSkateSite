@@ -109,6 +109,14 @@ document.addEventListener("DOMContentLoaded", () => {
   showSlides();
 });
 
+// Specials that apply to every session, whatever its type, including ones not
+// in SESSION_CONFIG. Same format as a session's own `specials` (see "holiday
+// skate camp" below), and checked first, so these win on the days they cover.
+const ALL_SESSION_SPECIALS = [
+  { from: "12-25", to: "12-25", theme: "christmas-day" },
+  { from: "01-01", to: "01-01", theme: "new-year" },
+];
+
 const SESSION_CONFIG = {
   "absolute beginners": {
     title: "Absolute Beginners",

@@ -178,6 +178,61 @@ describe("Event themes", () => {
   });
 });
 
+describe("Themes from getCalendarEvents", () => {
+  const originalFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  const sessionConfig = {
+    "holiday skate camp": {
+      title: "Holiday skate camp",
+      specials: [{ from: "12-01", to: "12-31", theme: "christmas" }],
+    },
+  };
+  const allSessionSpecials = [
+    { from: "12-25", to: "12-25", theme: "christmas-day" },
+  ];
+  const session = (summary, date) => ({
+    summary,
+    start: { dateTime: `${date}T11:00:00Z` },
+    end: { dateTime: `${date}T13:00:00Z` },
+  });
+
+  const themesFor = async (items) => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ items }),
+    });
+    const events = await calendarEvents.getCalendarEvents(
+      {},
+      [],
+      sessionConfig,
+      allSessionSpecials,
+    );
+    return events.map((event) => event.theme);
+  };
+
+  it("gives every session the all-session theme on its day, even sessions not in the config", async () => {
+    expect(
+      await themesFor([
+        session("Open session", "2026-12-25"),
+        session("Private Hire", "2026-12-26"),
+        session("Private Hire", "2027-12-25"),
+      ]),
+    ).toEqual(["christmas-day", null, "christmas-day"]);
+  });
+
+  it("prefers the all-session theme over a session's own", async () => {
+    expect(
+      await themesFor([
+        session("Holiday skate camp", "2026-12-24"),
+        session("Holiday skate camp", "2026-12-25"),
+      ]),
+    ).toEqual(["christmas", "christmas-day"]);
+  });
+});
+
 describe("Merge Adjacent Events", () => {
   const makeEvent = (title, start, end) => ({
     title,
@@ -348,7 +403,7 @@ describe("Filtering events for display", () => {
           }),
       });
 
-      const events = await calendarEvents.getCalendarEvents({}, [], {});
+      const events = await calendarEvents.getCalendarEvents({}, [], {}, []);
 
       expect(events).toHaveLength(1);
       expect(events[0].title).toBe("Open Session");
