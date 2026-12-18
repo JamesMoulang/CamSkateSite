@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const carousel = document.getElementById("schedule_carousel");
 
+  // Set to true to leave private hire bookings out of the carousel
+  const HIDE_PRIVATE_HIRE = Boolean(window.carousel_hide_private_hire);
+
   let assetRoot = "";
   if (window.carousel_asset_root) assetRoot = window.carousel_asset_root;
 
@@ -164,8 +167,15 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         SAMPLE_EVENTS, // Fallback events if API call fails
       )
-      // Construction closures aren't sessions, so they don't get cards
-      .then((events) => events.filter((event) => !isConstructionEvent(event)))
+      // Construction closures aren't sessions, so they don't get cards.
+      // Private hires are hidden where the page asks for it.
+      .then((events) =>
+        events.filter(
+          (event) =>
+            !isConstructionEvent(event) &&
+            !(HIDE_PRIVATE_HIRE && isPrivateHireEvent(event)),
+        ),
+      )
       .catch((error) => {
         console.error("Error fetching calendar events:", error);
         carousel.innerHTML =

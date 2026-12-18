@@ -8,6 +8,7 @@ import {
   hasTitle,
   isDisplayableEvent,
   isConstructionEvent,
+  isPrivateHireEvent,
   eventsOverlap,
   constructionClashes,
   calendarEvents,
@@ -408,5 +409,25 @@ describe("Filtering events for display", () => {
       expect(events).toHaveLength(1);
       expect(events[0].title).toBe("Open Session");
     });
+  });
+});
+
+describe("isPrivateHireEvent", () => {
+  it("flags private hire bookings, whatever the casing or suffix", () => {
+    expect(isPrivateHireEvent({ summary: "Private Hire" })).toBe(true);
+    expect(isPrivateHireEvent({ summary: "private hire " })).toBe(true);
+    expect(isPrivateHireEvent({ summary: "Private booking" })).toBe(true);
+    expect(isPrivateHireEvent({ summary: "PRIVATE BOOKING - Scouts" })).toBe(
+      true,
+    );
+    expect(
+      isPrivateHireEvent({ summary: "Private Hire - Birthday Party" }),
+    ).toBe(true);
+  });
+
+  it("leaves other sessions alone", () => {
+    expect(isPrivateHireEvent({ summary: "Open Session" })).toBe(false);
+    expect(isPrivateHireEvent({ summary: "Private Lessons" })).toBe(false);
+    expect(isPrivateHireEvent({})).toBe(false);
   });
 });
