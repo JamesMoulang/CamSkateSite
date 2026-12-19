@@ -116,6 +116,12 @@ const isDisplayableEvent = (event) => !isPrivateEvent(event) && hasTitle(event);
 
 const isConstructionEvent = (event) => Boolean(event.construction);
 
+// Private hires are bookings of the whole park (e.g. "Private Hire",
+// "Private booking" or "Private hire - birthday party"), not sessions the
+// public can come to.
+const isPrivateHireEvent = (event) =>
+  /private\s*(hire|booking)/i.test(event.summary || "");
+
 // True when two events share any time. Touching end/start (e.g. a closure
 // ending at 17:00 and a session starting at 17:00) does not count.
 const eventsOverlap = (a, b) =>
@@ -194,6 +200,7 @@ if (typeof exports === "object") {
     hasTitle,
     isDisplayableEvent,
     isConstructionEvent,
+    isPrivateHireEvent,
     eventsOverlap,
     constructionClashes,
   };
